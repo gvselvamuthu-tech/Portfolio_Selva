@@ -32,7 +32,15 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
   const a = project.palette.accent;
   return (
     <PosterBackdrop palette={project.palette} className={className}>
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
+      {project.image && (
+        <img
+          src={project.image}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-top opacity-90"
+        />
+      )}
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full opacity-40" aria-hidden>
         <defs>
           <radialGradient id={`g-${project.id}`} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor={a} stopOpacity="0.55" />
